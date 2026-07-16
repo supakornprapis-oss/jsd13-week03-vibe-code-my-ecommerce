@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootStrike - รองเท้าฟุตบอลออนไลน์</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <span class="logo-icon">&#9917;</span>
+                <span class="logo-text">Foot<span class="logo-accent">Strike</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active" data-section="home" onclick="showSection('home')">หน้าแรก</a>
+                <a href="#" class="nav-link" data-section="products" onclick="showSection('products')">สินค้าทั้งหมด</a>
+                <a href="#" class="nav-link" data-section="about" onclick="showSection('about')">เกี่ยวกับเรา</a>
+                <a href="#" class="nav-link" data-section="contact" onclick="showSection('contact')">ติดต่อ</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-toggle" onclick="toggleSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </div>
+                <div class="cart-toggle" onclick="toggleCart()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+        <!-- Search Bar -->
+        <div class="search-bar" id="searchBar">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="ค้นหารองเท้าฟุตบอล..." oninput="filterProducts()">
+                <button onclick="toggleSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <p>ตะกร้าว่างเปล่า</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span>รวมทั้งหมด</span>
+                <span id="cartTotal">฿0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckout()">ดำเนินการชำระเงิน</button>
+            <button class="btn-clear-cart" onclick="clearCart()">ล้างตะกร้า</button>
+        </div>
+    </div>
+
+    <!-- HOME SECTION -->
+    <section class="section section-home active" id="section-home">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <span class="hero-badge">New Collection 2026</span>
+                <h1 class="hero-title">ค้นพบ<span class="text-accent">รองเท้าฟุตบอล</span><br>ที่ใช่สำหรับคุณ</h1>
+                <p class="hero-desc">รวมรองเท้าฟุตบอลแบรนด์ชั้นนำจากทั่วโลก ไม่ว่าจะเป็น Nike, Adidas, Puma, Mizuno พร้อมส่งทุกรุ่น</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('products')">ช้อปเลย</button>
+                    <button class="btn btn-outline" onclick="showSection('about')">ดูเพิ่มเติม</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>500+</strong><span>สินค้า</span></div>
+                    <div class="stat"><strong>50K+</strong><span>ลูกค้า</span></div>
+                    <div class="stat"><strong>4.9</strong><span>คะแนน</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Logos -->
+        <div class="brands-section">
+            <div class="container">
+                <p class="brands-label">แบรนด์ชั้นนำที่เรารวบรวม</p>
+                <div class="brands-scroll">
+                    <div class="brand-item">NIKE</div>
+                    <div class="brand-item">ADIDAS</div>
+                    <div class="brand-item">PUMA</div>
+                    <div class="brand-item">MIZUNO</div>
+                    <div class="brand-item">NEW BALANCE</div>
+                    <div class="brand-item">ASICS</div>
+                    <div class="brand-item">LOTTO</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="container">
+            <div class="section-header">
+                <h2>สินค้าแนะนำ</h2>
+                <p>คัดสรรสินค้าขายดีและมาใหม่</p>
+            </div>
+            <div class="products-grid" id="featuredGrid"></div>
+            <div class="section-footer">
+                <button class="btn btn-primary" onclick="showSection('products')">ดูสินค้าทั้งหมด</button>
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="container">
+            <div class="promo-banner">
+                <div class="promo-content">
+                    <span class="promo-tag">โปรโมชั่นพิเศษ</span>
+                    <h2>ลดสูงสุด <span class="text-accent">40%</span></h2>
+                    <p>เฉพาะสินค้าที่ร่วมรายการ จนถึงสิ้นเดือนนี้เท่านั้น</p>
+                    <button class="btn btn-primary" onclick="filterByPromo()">ช้อปตอนนี้</button>
+                </div>
+                <div class="promo-visual">
+                    <div class="promo-shoe">&#129358;</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="container">
+            <div class="section-header">
+                <h2>เลือกตามประเภทพื้นสนาม</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterBySurface('FG')">
+                    <div class="category-icon">&#127945;</div>
+                    <h3>สนามหญ้าจริง (FG)</h3>
+                    <p>สำหรับสนามหญ้าจริง หญ้าสั้น-กลาง</p>
+                </div>
+                <div class="category-card" onclick="filterBySurface('AG')">
+                    <div class="category-icon">&#127944;</div>
+                    <h3>สนามหญ้าเทียม (AG)</h3>
+                    <p>สำหรับสนามหญ้าเทียมโดยเฉพาะ</p>
+                </div>
+                <div class="category-card" onclick="filterBySurface('TF')">
+                    <div class="category-icon">&#9968;</div>
+                    <h3>พื้นเรียบ (TF)</h3>
+                    <p>พื้นเรียบหรือพื้นซีเมนต์</p>
+                </div>
+                <div class="category-card" onclick="filterBySurface('IC')">
+                    <div class="category-icon">&#127967;</div>
+                    <h3>อินดอร์ (IC)</h3>
+                    <p>สำหรับสนามในร่ม พื้นไม้</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="container">
+            <div class="section-header">
+                <h2>รีวิวจากลูกค้า</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                    <p>"รองเท้าคุณภาพดีมาก ส่งเร็ว ใส่สบาย สนามหญ้าเทียมเกาะแน่นมาก"</p>
+                    <div class="review-author">
+                        <div class="avatar">S</div>
+                        <div><strong>สมชาย</strong><br><small>กรุงเทพฯ</small></div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                    <p>"สั่ง Nike Phantom คู่นี้ ใส่แล้วลื่นมาก 控制系统 ลูกได้ดี ประทับใจครับ"</p>
+                    <div class="review-author">
+                        <div class="avatar">P</div>
+                        <div><strong>ภานุวัฒน์</strong><br><small>เชียงใหม่</small></div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                    <p>"ราคาดีกว่าซื้อที่ห้าง มีโปรโมชั่นด้วย แนะนำเลย FootStrike"</p>
+                    <div class="review-author">
+                        <div class="avatar">W</div>
+                        <div><strong>วิชัย</strong><br><small>ภูเก็ต</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="section section-products" id="section-products">
+        <div class="container">
+            <div class="page-header">
+                <h1>สินค้าทั้งหมด</h1>
+                <p>เลือกรองเท้าฟุตบอลที่เหมาะกับคุณ</p>
+            </div>
+            <div class="products-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filter-sidebar" id="filterSidebar">
+                    <div class="filter-header">
+                        <h3>ตัวกรอง</h3>
+                        <button class="btn-reset" onclick="resetFilters()">ล้างทั้งหมด</button>
+                    </div>
+                    <div class="filter-group">
+                        <h4>แบรนด์</h4>
+                        <label class="filter-option"><input type="checkbox" value="Nike" onchange="filterProducts()"><span>Nike</span></label>
+                        <label class="filter-option"><input type="checkbox" value="Adidas" onchange="filterProducts()"><span>Adidas</span></label>
+                        <label class="filter-option"><input type="checkbox" value="Puma" onchange="filterProducts()"><span>Puma</span></label>
+                        <label class="filter-option"><input type="checkbox" value="Mizuno" onchange="filterProducts()"><span>Mizuno</span></label>
+                        <label class="filter-option"><input type="checkbox" value="New Balance" onchange="filterProducts()"><span>New Balance</span></label>
+                        <label class="filter-option"><input type="checkbox" value="Asics" onchange="filterProducts()"><span>Asics</span></label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>ประเภทพื้นสนาม</h4>
+                        <label class="filter-option"><input type="checkbox" value="FG" onchange="filterProducts()"><span>FG - หญ้าจริง</span></label>
+                        <label class="filter-option"><input type="checkbox" value="AG" onchange="filterProducts()"><span>AG - หญ้าเทียม</span></label>
+                        <label class="filter-option"><input type="checkbox" value="TF" onchange="filterProducts()"><span>TF - พื้นเรียบ</span></label>
+                        <label class="filter-option"><input type="checkbox" value="IC" onchange="filterProducts()"><span>IC - อินดอร์</span></label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>ราคา</h4>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="10000" value="10000" oninput="updatePriceLabel(this.value); filterProducts()">
+                            <div class="price-labels">
+                                <span>฿0</span>
+                                <span id="priceLabel">฿10,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>ไซส์</h4>
+                        <div class="size-options" id="sizeOptions">
+                            <button class="size-btn" data-size="37" onclick="toggleSize(this)">37</button>
+                            <button class="size-btn" data-size="38" onclick="toggleSize(this)">38</button>
+                            <button class="size-btn" data-size="39" onclick="toggleSize(this)">39</button>
+                            <button class="size-btn" data-size="40" onclick="toggleSize(this)">40</button>
+                            <button class="size-btn" data-size="41" onclick="toggleSize(this)">41</button>
+                            <button class="size-btn" data-size="42" onclick="toggleSize(this)">42</button>
+                            <button class="size-btn" data-size="43" onclick="toggleSize(this)">43</button>
+                            <button class="size-btn" data-size="44" onclick="toggleSize(this)">44</button>
+                            <button class="size-btn" data-size="45" onclick="toggleSize(this)">45</button>
+                            <button class="size-btn" data-size="46" onclick="toggleSize(this)">46</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>สถานะ</h4>
+                        <label class="filter-option"><input type="checkbox" id="promoFilter" onchange="filterProducts()"><span>ลดราคาเท่านั้น</span></label>
+                        <label class="filter-option"><input type="checkbox" id="stockFilter" onchange="filterProducts()"><span>สินค้าพร้อมส่ง</span></label>
+                    </div>
+                </aside>
+
+                <!-- Products Area -->
+                <div class="products-area">
+                    <div class="products-toolbar">
+                        <button class="filter-toggle-btn" onclick="toggleFilterSidebar()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
+                            ตัวกรอง
+                        </button>
+                        <div class="sort-select">
+                            <select id="sortSelect" onchange="filterProducts()">
+                                <option value="featured">เรียงตาม: แนะนำ</option>
+                                <option value="price-low">ราคา: ต่ำ -> สูง</option>
+                                <option value="price-high">ราคา: สูง -> ต่ำ</option>
+                                <option value="name">ชื่อ A-Z</option>
+                                <option value="rating">คะแนนสูงสุด</option>
+                            </select>
+                        </div>
+                        <span class="result-count" id="resultCount">0 รายการ</span>
+                    </div>
+                    <div class="products-grid" id="productsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section section-about" id="section-about">
+        <div class="container">
+            <div class="page-header">
+                <h1>เกี่ยวกับ FootStrike</h1>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>เราคือผู้เชี่ยวชาญเรื่องรองเท้าฟุตบอล</h2>
+                    <p>FootStrike ก่อตั้งขึ้นในปี 2020 ด้วยความหลงใหลในกีฬาฟุตบอล เราคัดสรรรองเท้าฟุตบอลจากแบรนด์ชั้นนำทั่วโลก เพื่อให้คุณได้รองเท้าที่สมบูรณ์แบบที่สุดสำหรับทุกสนาม</p>
+                    <p>ทีมงานของเราล้วนเป็นนักฟุตบอลที่มีประสบการณ์ ทำให้เราเข้าใจความต้องการของนักฟุตบอลทุกระดับ ตั้งแต่ระดับเริ่มต้นจนถึงระดับอาชีพ</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon">&#9989;</div>
+                            <div>
+                                <strong>สินค้าของแท้ 100%</strong>
+                                <p>ทุกคู่ผ่านการรับรองจากแบรนด์</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">&#128666;</div>
+                            <div>
+                                <strong>จัดส่งทั่วประเทศ</strong>
+                                <p>ฟรีค่าจัดส่งเมื่อสั่งซื้อเกิน ฿2,000</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">&#128259;</div>
+                            <div>
+                                <strong>เปลี่ยน/คืน ภายใน 30 วัน</strong>
+                                <p>ไม่พอใจเปลี่ยนได้ภายใน 30 วัน</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">&#128172;</div>
+                            <div>
+                                <strong>ทีมงานพร้อมช่วยเหลือ</strong>
+                                <p>แชทและโทรปรึกษาได้ทุกวัน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section section-contact" id="section-contact">
+        <div class="container">
+            <div class="page-header">
+                <h1>ติดต่อเรา</h1>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>พร้อมช่วยเหลือคุณ</h2>
+                    <p>มีคำถามหรือต้องการคำแนะนำ? ติดต่อเราได้เลย</p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128205;</div>
+                            <div>
+                                <strong>ที่อยู่</strong>
+                                <p>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128222;</div>
+                            <div>
+                                <strong>โทรศัพท์</strong>
+                                <p>02-123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#9993;</div>
+                            <div>
+                                <strong>อีเมล</strong>
+                                <p>info@footstrike.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128337;</div>
+                            <div>
+                                <strong>เวลาเปิดทำการ</strong>
+                                <p>จันทร์ - เสาร์: 10:00 - 20:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form" onsubmit="submitContact(event)">
+                        <div class="form-group">
+                            <label>ชื่อ</label>
+                            <input type="text" required placeholder="กรอกชื่อของคุณ">
+                        </div>
+                        <div class="form-group">
+                            <label>อีเมล</label>
+                            <input type="email" required placeholder="กรอกอีเมล">
+                        </div>
+                        <div class="form-group">
+                            <label>หัวข้อ</label>
+                            <select required>
+                                <option value="">เลือกหัวข้อ</option>
+                                <option>สอบถามสินค้า</option>
+                                <option>สั่งซื้อ/ชำระเงิน</option>
+                                <option>การจัดส่ง</option>
+                                <option>เปลี่ยน/คืนสินค้า</option>
+                                <option>อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ข้อความ</label>
+                            <textarea rows="5" required placeholder="พิมพ์ข้อความที่ต้องการ..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">ส่งข้อความ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeQuickView()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-body" id="quickViewBody"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal modal-checkout">
+            <button class="modal-close" onclick="closeCheckout()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="checkout-body" id="checkoutBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><span class="logo-icon">&#9917;</span> FootStrike</h3>
+                    <p>ร้านรองเท้าฟุตบอลออนไลน์อันดับ 1 ของไทย รวมรองเท้าแบรนด์ดังกว่า 500 รุ่น</p>
+                    <div class="social-links">
+                        <a href="#">&#128247;</a>
+                        <a href="#">&#128100;</a>
+                        <a href="#">&#128038;</a>
+                        <a href="#">&#128225;</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>ลิงก์ด่วน</h4>
+                    <a href="#" onclick="showSection('home')">หน้าแรก</a>
+                    <a href="#" onclick="showSection('products')">สินค้าทั้งหมด</a>
+                    <a href="#" onclick="showSection('about')">เกี่ยวกับเรา</a>
+                    <a href="#" onclick="showSection('contact')">ติดต่อ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>ข้อมูล</h4>
+                    <a href="#">วิธีสั่งซื้อ</a>
+                    <a href="#">การจัดส่ง</a>
+                    <a href="#">นโยบายเปลี่ยน/คืน</a>
+                    <a href="#">ตารางไซส์</a>
+                </div>
+                <div class="footer-col">
+                    <h4>ติดตามเรา</h4>
+                    <a href="#">Facebook: FootStrike</a>
+                    <a href="#">Instagram: @footstrike</a>
+                    <a href="#">LINE: @footstrike</a>
+                    <a href="#">TikTok: @footstrike</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FootStrike. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
